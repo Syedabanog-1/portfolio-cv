@@ -18,10 +18,10 @@ import {
 
 const skills = [
   { name: "HTML", icon: <FaHtml5 className="text-orange-500" /> },
-  { name: "CSS", icon: <FaCss3Alt className="text-blue-500" /> },
-  { name: "Tailwind CSS", icon: <SiTailwindcss className="text-teal-400" /> },
+  { name: "CSS", icon: <FaCss3Alt className="text-violet-500" /> },
+  { name: "Tailwind CSS", icon: <SiTailwindcss className="text-fuchsia-400" /> },
   { name: "JavaScript", icon: <SiJavascript className="text-yellow-400" /> },
-  { name: "TypeScript", icon: <SiTypescript className="text-blue-400" /> },
+  { name: "TypeScript", icon: <SiTypescript className="text-violet-400" /> },
   { name: "React", icon: <FaReact className="text-sky-400" /> },
   { name: "Next.js", icon: <SiNextdotjs className="text-white" /> },
   { name: "Node.js", icon: <FaNodeJs className="text-green-500" /> },
@@ -36,11 +36,11 @@ const Skills = () => {
       className="relative flex flex-col items-center justify-center bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-gray-100 overflow-hidden py-20 px-6 md:px-12"
     >
       {/* Accent Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.08),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(192,132,252,0.08),transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(20,184,166,0.08),transparent_70%)]" />
 
       <div className="relative z-10 max-w-6xl w-full text-center">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-teal-400 to-blue-600 mb-10">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-500 via-fuchsia-400 to-violet-600 mb-10">
           My Skills
         </h2>
 
@@ -49,7 +49,7 @@ const Skills = () => {
           {skills.map((skill, index) => (
             <div
               key={index}
-              className="group flex flex-col items-center justify-center p-4 rounded-xl bg-gray-800/40 border border-gray-700 hover:border-blue-500 hover:bg-gray-800/70 hover:shadow-[0_0_12px_rgba(59,130,246,0.4)] transition-all duration-300 w-24 sm:w-28"
+              className="group flex flex-col items-center justify-center p-4 rounded-xl bg-[#251937]/40 border border-purple-900 hover:border-violet-500 hover:bg-[#251937]/70 hover:shadow-[0_0_12px_rgba(192,132,252,0.4)] transition-all duration-300 w-24 sm:w-28"
             >
               <div className="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform duration-300">
                 {skill.icon}

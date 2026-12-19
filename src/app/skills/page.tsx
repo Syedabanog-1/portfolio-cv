@@ -26,7 +26,7 @@ const Skill = () => {
           initial={{ x: -100, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 1 }}
-          className="text-4xl font-bold text-blue-400 mb-10 animate-blink"
+          className="text-4xl font-bold text-violet-400 mb-10 animate-blink"
         >
           My Skills
         </motion.h1>

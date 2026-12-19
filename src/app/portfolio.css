@@ -1,0 +1,140 @@
+.portfolio {
+  --lavender:#c4b5fd;
+  --line:#413056;
+  background:radial-gradient(ellipse 50% 540px at 82% 380px,#49197b80,transparent),#0d0818;
+  color:#faf5ff;
+  font:16px/1.6 var(--font-inter), sans-serif;
+  overflow:clip;
+}
+.portfolio .wrap {width:min(1160px,88%);margin:auto}
+.portfolio header {border-bottom:1px solid var(--line)}
+.portfolio header .wrap,.portfolio nav,.portfolio .actions,.portfolio .brand {
+  display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap;
+}
+.portfolio header .wrap {justify-content:space-between;padding:20px 0}
+.portfolio .brand {gap:10px;font:bold 13px var(--font-inter),sans-serif;letter-spacing:2px;text-transform:uppercase}
+.portfolio .brand b {font:bold 32px var(--font-inter),sans-serif;text-transform:none;color:var(--lavender)}
+.portfolio nav {color:#cbc2df;font-size:15px}
+.portfolio .pill {display:inline-block;border-radius:40px;background:linear-gradient(115deg,#c4b5fd,#f9a8d4);padding:13px 23px;color:#0d0818;font-weight:bold}
+.portfolio a:hover,.portfolio summary:hover {color:var(--lavender)}
+.portfolio .pill:hover {background:white;color:#0d0818}
+.portfolio :focus-visible {outline:3px solid var(--lavender);outline-offset:5px}
+.portfolio .intro {display:grid;grid-template-columns:1.55fr 1fr;align-items:center;min-height:78vh;padding:88px 0;gap:40px}
+.portfolio small {display:block;font:600 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--lavender)}
+.portfolio :is(h1,h2,h3) {font:400 clamp(44px,5vw,70px)/1.06 var(--font-inter),sans-serif;letter-spacing:-.055em;margin:24px 0}
+.portfolio h1 {font-size:clamp(58px,7.5vw,104px)}
+.portfolio em {color:var(--lavender);font-style:normal}
+.portfolio p {max-width:720px;color:#cbc2df;font-size:18px;line-height:1.7}
+.portfolio .intro p {max-width:540px}
+.portfolio .actions {margin-top:34px}
+.portfolio :is(#about,#project,footer) {padding:90px 0;border-top:1px solid var(--line)}
+.portfolio #skill,.portfolio .workGrid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}
+.portfolio #skill div {border-top:1px solid var(--line);padding:24px 0}
+.portfolio h3 {font-size:25px;letter-spacing:-.035em;margin:0 0 12px;display:flex;justify-content:space-between;gap:10px}
+.portfolio :is(#skill,#project) p {font-size:16px}
+.portfolio #project {background:#130d22}
+.portfolio .workGrid a {background:linear-gradient(130deg,#36234b85,#18112585);backdrop-filter:blur(12px);border:1px solid var(--line);padding:30px;border-radius:18px;transition:.2s}
+#project .workGrid a:first-child {grid-column:span 2;background:radial-gradient(ellipse at top right,#592b79,transparent 70%),#201533}
+.portfolio .workGrid a:hover {border-color:var(--lavender);transform:translateY(-3px)}
+.portfolio .workGrid small {margin:38px 0 12px}
+.portfolio svg {color:var(--lavender);flex-shrink:0}
+.portfolio details {margin-top:32px}
+.portfolio summary {cursor:pointer;padding:16px 0}
+.portfolio details a {display:block;padding:24px 0;border-top:1px solid var(--line)}
+@media(max-width:940px){
+  .portfolio .workGrid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .portfolio nav {order:3;width:100%;justify-content:space-between}
+  .portfolio .intro,.portfolio #skill,.portfolio .workGrid {grid-template-columns:1fr}
+  .portfolio .intro {padding:56px 0 72px;gap:52px}
+  .portfolio .orbit {grid-row:1;width:min(68%,260px)}
+  .portfolio h1 {font-size:14vw}
+  #project .workGrid a:first-child {grid-column:auto}
+  .portfolio .pill {padding:11px 16px;font-size:14px}
+  .portfolio :is(#about,#project) {padding:60px 0}
+  .portfolio .brand {letter-spacing:1px}
+}
+.portfolio header {position:sticky;top:0;z-index:35;background:#0d0818d9;backdrop-filter:blur(18px)}
+.portfolio [id] {scroll-margin-top:105px}
+.portfolio .menu {display:none}
+.portfolio nav {gap:22px}
+.bioPhoto {float:right;aspect-ratio:1;border-radius:50%;object-fit:cover;margin:0 0 30px 40px;border:2px solid var(--lavender)}
+#github,#experience {padding:72px 0;border-top:1px solid var(--line)}
+#github small {margin-top:0}
+#github h3 {overflow-wrap:anywhere;display:block}
+#experience article {border-top:1px solid var(--line);padding:26px 0}
+#experience h3 {margin:14px 0}
+.orbit {
+  position:relative;width:94%;margin:auto;aspect-ratio:1;perspective:900px;
+  background:radial-gradient(circle,#a855f750,transparent 70%);
+  border:1px solid #c4b5fd33;border-radius:50%;
+}
+.orbit:before,.orbit:after {content:"";position:absolute;inset:7%;border-radius:50%;border:1px dashed #c4b5fd6b}
+.orbit:after {inset:-1%;border:4px solid transparent;border-top-color:#c4b5fd;border-bottom-color:#c4b5fd80;animation:spin 18s linear infinite}
+.bot,.helmet,.bodyShell,.neck,.ear,.glass,.vents,.bodyShell i {position:absolute}
+.bot {inset:0;transform-style:preserve-3d;animation:hoverBot 6s ease-in-out infinite}
+.helmet,.bodyShell {background:radial-gradient(ellipse at 36% 10%,white 4%,#ece9ff 33%,#aaa4c4 58%,#51476c 79%,#150c20);box-shadow:inset 2px 2px 5px white,inset -4px -4px 10px #1b0c33,0 15px 30px #0008}
+.helmet {inset:17% 17% 36%;border-radius:47% 47% 40% 40%;transform-style:preserve-3d;transform:translateZ(26px)}
+.glass {inset:19% 8% 16%;border-radius:44% 44% 48% 48%;background:linear-gradient(155deg,#756290,#120b25 38%,#070410 70%,#502961);display:flex;justify-content:space-evenly;align-items:center;box-shadow:0 3px 2px #efffffaa,inset 0 0 0 5px #110921,inset 0 0 25px black;transform:translateZ(12px)}
+.glass i {width:9%;height:34%;background:#fff3ff;border-radius:50%;box-shadow:0 0 10px #d69aff,0 0 28px #b73aff;animation:blink 5s infinite}
+.ear {inset:34% 96% 27% -7%;background:linear-gradient(90deg,#28103d,#ff9ced,#251638 48%,#9086b2);border-radius:38%;transform:translateZ(-16px)}
+.rightEar {left:96%;right:-7%;transform:translateZ(-16px) scaleX(-1)}
+.vents {inset:90% 43% 7%;background:repeating-linear-gradient(90deg,#21132e 0 10%,transparent 10% 18%)}
+.neck {inset:55% 40% 27%;background:repeating-linear-gradient(#160921 0 6px,#745982 6px 9px)}
+.bodyShell {inset:66% 22% 11%;border-radius:60% 60% 38% 38% / 92% 92% 30% 30%}
+.bodyShell i {width:19%;aspect-ratio:1;top:30%;left:40.5%;border-radius:50%;background:radial-gradient(white,#c4b5fd 26%,#301151 35% 52%,#c4b5fd 54% 58%,#190925 60%);box-shadow:0 0 22px #d361ff}
+@keyframes hoverBot {0%,100%{transform:rotateY(-16deg) rotateZ(-5deg)}50%{transform:translateY(-4%) rotateY(12deg) rotateZ(3deg)}}
+@keyframes blink {0%,46%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.08)}}
+@keyframes spin {to{transform:rotate(360deg)}}
+@media(max-width:980px){
+  .portfolio header .wrap {flex-wrap:nowrap;gap:10px;padding:14px 0}
+  .portfolio .menu {display:block;font-size:23px}
+  .portfolio header .pill {margin-left:auto}
+  .portfolio nav {display:none;position:absolute;top:100%;left:0;width:100%;padding:22px 6%;background:#130d22}
+  .portfolio nav[data-open=true] {display:grid;grid-template-columns:1fr 1fr}
+  .bioPhoto {float:none;margin:0 0 24px;width:120px}
+}
+@media(prefers-reduced-motion:reduce){.bot,.glass i,.orbit:after {animation:none}}
+
+.portfolio em {
+  background:linear-gradient(110deg,#ded2ff 4%,#c084fc 48%,#f9a8d4 93%);
+  background-clip:text;
+  color:transparent;
+  padding-right:.05em;
+}
+.portfolio .intro {position:relative;isolation:isolate}
+.intro::before {
+  content:"";position:absolute;inset:0 -8%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,#e8cdff 1px,transparent 1.6px) 0 0/137px 139px,
+    radial-gradient(circle,#f9a8d4 1px,transparent 1.4px) 52px 19px/193px 173px;
+  mask-image:linear-gradient(90deg,transparent,#0003 44%,black 90%);
+  opacity:.6;
+}
+.portfolio .roleLine {font-weight:600;color:#e3caff;margin-bottom:18px;max-width:540px}
+.portfolio .pill {box-shadow:0 5px 32px #a855f72e;transition:box-shadow .25s}
+.portfolio .pill:hover,.portfolio .workGrid a:hover {box-shadow:0 8px 40px #a855f737}
+.portfolio .workGrid a:focus-visible {outline-color:#f9a8d4}
+.portfolio #skill svg {width:30px;height:30px;margin-bottom:20px;color:#edacf7}
+.orbit::after {border-bottom-color:#f472b6aa}
+@media(prefers-reduced-motion:no-preference){
+  html {scroll-behavior:smooth}
+  .intro::before {animation:drift 24s linear infinite alternate}
+  #skill svg {animation:lift 4s ease-in-out infinite}
+  #skill div:nth-child(2) svg {animation-delay:-1s}
+  #skill div:nth-child(3) svg {animation-delay:-2s}
+}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+  .portfolio::after {content:"";position:fixed;inset:0;pointer-events:none;z-index:34;
+    background:radial-gradient(180px circle at var(--x,-200px) var(--y,-200px),#b779ff18,transparent)}
+}
+@supports(animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .portfolio :is(article,.workGrid a,#skill div) {
+      animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 40%;
+    }
+  }
+}
+@keyframes arrive {from{opacity:.35;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes drift {to{background-position:30px -75px,12px -100px}}
+@keyframes lift {50%{transform:translateY(-5px)}}

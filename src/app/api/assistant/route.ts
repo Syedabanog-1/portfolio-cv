@@ -1,63 +1,45 @@
-import { NextRequest } from 'next/server';
-import { Agent, run } from '@openai/agents';
+import { featured, projects } from "@/work";
 
-const PORTFOLIO_CONTEXT = `
-You are an AI assistant for Syeda Gulzar Bano's portfolio. Here's her information:
+const work = [...featured, ...projects];
+const bio = "Syeda Gulzar Bano is a computer science graduate and AI and web developer in Karachi. She studied at GIAIC and completed a three-month Oracle development internship at the State Bank of Pakistan.";
+const skills = "Next.js, React, TypeScript, Tailwind CSS, Python, FastAPI, Node.js, Oracle, PostgreSQL, OpenAI Agents SDK, MCP, Docker and Kubernetes.";
+const contact = "Email: syedagulzarbano@gmail.com · WhatsApp: https://wa.me/923363893198";
+const github = "https://github.com/Syedabanog-1";
+const describe = (p: typeof work[number]) => p.title + " — " + p.description + " " + p.url;
+const extra = [
+  {title:"AZINCO",description:"Python project for accounting, bookkeeping and tax management.",url:github+"/AZINCO"},
+  {title:"MCP Library Agent",description:"A library server with Claude, LiteLLM and OpenAI Agents SDK.",url:github+"/class21-mcp-library-agent"}
+];
 
-Name: Syeda Gulzar Bano
-Roles: Oracle Developer, Web Developer, Graphic Designer, Creative Thinker
-
-Skills:
-- Oracle: 99%
-- HTML: 90%
-- CSS: 85%
-- Tailwind CSS: 85%
-- Node.js: 90%
-- TypeScript: 97%
-- React: 88%
-- Next.js: 78%
-- Python: 95%
-
-Projects:
-- Marketplace E-Commerce: https://hackhathon-ecommerce-website-eidb.vercel.app/
-- Dashboard Ecommerce: https://dashboard-ecommerce-ws.vercel.app/
-- Clerk Authentication: https://clerk-authentication-five.vercel.app/
-- Todo List Next.js: https://todo-list-nextjs-project-three.vercel.app/
-- Book-API: https://my-nextjs-book-api-with-ei5vzyxyg-syeda-gulzar-bano-s-projects.vercel.app/
-- Stripe Embedded Integration: https://stripe-embeded-nextjs.vercel.app/
-
-Contact: +92 3363893198, syedagulzarbano@gmail.com
-Education: Computer Science Graduate from Florida Green University Karachi
-Experience: Oracle Developer internship at State Bank of Pakistan (3 months)
-Current Course: AI, WEB3.0, And Metaverse (GIAIC)
-`;
-
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const userMessage = body?.message;
-
-    if (!userMessage) {
-      return new Response(JSON.stringify({ error: 'Message required' }), { status: 400 });
-    }
-
-    const agent = new Agent({
-      name: 'Portfolio Assistant',
-      instructions: PORTFOLIO_CONTEXT,
-    });
-
-    const result = await run(agent, userMessage);
-    
-    return new Response(result.finalOutput, {
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-      },
-    });
-  } catch (err: any) {
-    console.error('Assistant route error:', err);
-    return new Response(JSON.stringify({ error: 'Internal error', details: err?.message ?? 'unknown' }), { status: 500 });
-  }
+function lookup(text: string) {
+  const q = text.toLowerCase();
+  if (/whats|phone|contact|email|rabta|number|hire/.test(q)) return contact;
+  if (/github|repositories/.test(q)) return github;
+  if (/\bcv\b|resume/.test(q)) return "Open the CV from the navigation bar or visit /cv.";
+  const match = [...work,...extra].find(p=>q.includes(p.title.toLowerCase()) || q.includes(p.title.toLowerCase().split(" ")[0]));
+  if (match) return describe(match);
+  if (/mcq|exam/.test(q)) return describe(featured[2]);
+  if (/chatbot/.test(q)) return describe(featured[5]);
+  if (/project|portfolio|kaam|work samples/.test(q)) return "Featured projects: "+featured.map(p=>p.title).join(", ")+". Ask for a project by name for its live link. More work: "+github;
+  if (/skill|stack|tech|language|expertise/.test(q)) return skills;
+  if (/about|syeda|gulzar|experience|intern|education|who|kon|kaun|study|qualification/.test(q)) return bio;
+  return "Hi! I can answer questions about Syeda’s projects, skills, experience and contact details. Try “LearnFlow” or “WhatsApp”.";
 }
 
-export const runtime = 'nodejs';
-
+export async function POST(req: Request) {
+  const body = await req.json().catch(()=>null);
+  const text = typeof body?.message === "string" ? body.message.trim() : "";
+  if (!text || text.length > 1000) return new Response("Invalid message", {status:400});
+  if (process.env.OPENAI_API_KEY) {
+    try {
+      const {Agent,run} = await import("@openai/agents");
+      const agent = new Agent({name:"Portfolio Assistant", instructions:
+        "Answer only about Syeda using the following facts. Follow the visitor's language. Keep answers brief. "+[bio,skills,contact,github,...[...work,...extra].map(describe)].join("\n")});
+      const result = await run(agent,text,{signal:AbortSignal.timeout(10000)});
+      if (result.finalOutput) return new Response(result.finalOutput);
+    } catch {
+      console.warn("Portfolio assistant using local answers");
+    }
+  }
+  return new Response(lookup(text));
+}

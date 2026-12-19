@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import ChatWidget from "@/components/ChatWidget";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-poppins",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-});
+const geist = localFont({src:"./fonts/GeistVF.woff", variable:"--font-inter"});
 
 export const metadata: Metadata = {
   title: "Syeda Gulzar Bano – Portfolio",
   description:
-    "Frontend Developer & Designer crafting modern, elegant, and functional web experiences using React, Next.js, and TailwindCSS.",
+    "Karachi-based AI and web developer building learning tools, MCP servers and full-stack applications.",
 };
 
 export default function RootLayout({
@@ -27,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${poppins.variable} ${inter.variable} bg-gray-950 text-gray-100 antialiased`}
+        className={`${geist.variable} bg-gray-950 text-gray-100 antialiased`}
         style={{
           fontFamily: "var(--font-inter)",
         }}

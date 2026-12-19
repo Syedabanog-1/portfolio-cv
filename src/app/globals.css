@@ -6,8 +6,8 @@
 :root {
   --background: #020617; /* deep navy */
   --foreground: #e2e8f0; /* soft gray-white */
-  --accent-blue: #3b82f6; /* blue-500 */
-  --accent-teal: #14b8a6; /* teal-500 */
+  --accent-blue: #a855f7; /* blue-500 */
+  --accent-teal: #f472b6; /* teal-500 */
 }
 
 /* Optional light mode (if needed later) */
@@ -30,7 +30,7 @@ body {
 
 /* ✨ Headings (use Poppins) */
 h1, h2, h3, h4, .title-font {
-  font-family: var(--font-poppins), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   letter-spacing: -0.02em;
   font-weight: 700;
   line-height: 1.2;
