@@ -7,7 +7,7 @@ const geist = localFont({src:"./fonts/GeistVF.woff", variable:"--font-inter"});
 export const metadata: Metadata = {
   title: "Syeda Gulzar Bano – Portfolio",
   description:
-    "Karachi-based AI and web developer building learning tools, MCP servers and full-stack applications.",
+    "Karachi-based Forward Deployed Engineer and AI Engineer building learning tools, MCP servers and full-stack applications.",
 };
 
 export default function RootLayout({

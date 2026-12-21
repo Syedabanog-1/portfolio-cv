@@ -1,7 +1,7 @@
 import { featured, projects } from "@/work";
 
 const work = [...featured, ...projects];
-const bio = "Syeda Gulzar Bano is a computer science graduate and AI and web developer in Karachi. She studied at GIAIC and completed a three-month Oracle development internship at the State Bank of Pakistan.";
+const bio = "Syeda Gulzar Bano is a Forward Deployed Engineer (FDE) and AI Engineer based in Karachi, with a computer science degree. She studied at GIAIC and completed a three-month Oracle development internship at the State Bank of Pakistan.";
 const skills = "Next.js, React, TypeScript, Tailwind CSS, Python, FastAPI, Node.js, Oracle, PostgreSQL, OpenAI Agents SDK, MCP, Docker and Kubernetes.";
 const contact = "Email: syedagulzarbano@gmail.com · WhatsApp: https://wa.me/923363893198";
 const github = "https://github.com/Syedabanog-1";
@@ -22,7 +22,7 @@ function lookup(text: string) {
   if (/chatbot/.test(q)) return describe(featured[5]);
   if (/project|portfolio|kaam|work samples/.test(q)) return "Featured projects: "+featured.map(p=>p.title).join(", ")+". Ask for a project by name for its live link. More work: "+github;
   if (/skill|stack|tech|language|expertise/.test(q)) return skills;
-  if (/about|syeda|gulzar|experience|intern|education|who|kon|kaun|study|qualification/.test(q)) return bio;
+  if (/about|fde|role|engineer|syeda|gulzar|experience|intern|education|who|kon|kaun|study|qualification/.test(q)) return bio;
   return "Hi! I can answer questions about Syeda’s projects, skills, experience and contact details. Try “LearnFlow” or “WhatsApp”.";
 }
 

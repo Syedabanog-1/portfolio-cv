@@ -15,7 +15,7 @@ export default function Header(){
     return () => window.removeEventListener("pointermove", move);
   }, []);
   return <header><div className="wrap">
-    <a href="#home" className="brand" onClick={()=>setOpen(false)}><b>g.</b> Gulzar Bano</a>
+    <a href="#home" className="brand" onClick={()=>setOpen(false)}><b>s.</b> Gulzar Bano</a>
     <nav id="navigation" data-open={open} onClick={()=>setOpen(false)}>
       <a href="#about">About</a><a href="#skill">Expertise</a><a href="#project">Projects</a>
       <a href="#github">GitHub</a><a href="#experience">Experience</a><a href="/Syeda_Gulzar_Bano_Resume.pdf" target="_blank" rel="noopener noreferrer">View CV ↗</a>

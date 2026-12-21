@@ -138,3 +138,12 @@
 @keyframes arrive {from{opacity:.35;translate:0 20px}to{opacity:1;translate:0 0}}
 @keyframes drift {to{background-position:30px -75px,12px -100px}}
 @keyframes lift {50%{transform:translateY(-5px)}}
+
+.portfolio .firstName {display:inline-block}
+@media (prefers-reduced-motion:no-preference) {
+  .portfolio .firstName {animation:nameSlide 4s ease-in-out infinite alternate}
+}
+@keyframes nameSlide {
+  from {transform:translateX(0)}
+  to {transform:translateX(85%)}
+}

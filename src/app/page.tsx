@@ -34,8 +34,8 @@ export default function Home() {
     <section className="wrap intro">
       <div>
         <small>Hi, I’m based in Karachi, Pakistan</small>
-        <h1>Syeda<br/><em>Gulzar Bano.</em></h1>
-        <div className="roleLine">AI Agent Engineer · Full Stack Developer · Creative Designer</div>
+        <h1><span className="firstName">Syeda</span><br/><em>Gulzar Bano.</em></h1>
+        <div className="roleLine">Forward Deployed Engineer (FDE) &amp; AI Engineer</div>
         <p>I build web apps that help people learn and get things done, from a Python tutor to a chatbot that manages your to-do list.</p>
         <div className="actions"><a className="pill" href="#project">Explore projects ↓</a><a href="/Syeda_Gulzar_Bano_Resume.pdf" download>Download CV ↓</a></div>
       </div>
